@@ -9,4 +9,4 @@ A website about my projects, by Tapasya Giri, The Royal Academy, Paro, Bhutan.
 
 ## Files
 - `index.html`: the website
-- `images`: all he images used for the documentation are stored here
+- `images`: all the images used for the documentation are stored here
