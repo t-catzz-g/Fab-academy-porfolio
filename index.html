@@ -1,55 +1,103 @@
 <!DOCTYPE html>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fab Academy Submission</title>
-<link rel="stylesheet" href="style.css">
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Projects by Tapasya Giri, including a Raspberry Pi Cyberdeck.">
+<title>Tapasya Giri | My Projects</title>
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; line-height: 1.6; color: #1f2430; background: #f4f5fb; }
+  header { background: #1b1f3b; color: #fff; text-align: center; padding: 48px 20px; }
+  header h1 { margin: 0 0 8px; }
+  nav { position: sticky; top: 0; background: #2d3261; display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; padding: 12px; }
+  nav a { color: #fff; text-decoration: none; }
+  nav a:hover { text-decoration: underline; }
+  main { max-width: 860px; margin: auto; padding: 20px; }
+  section { background: #fff; border-radius: 10px; padding: 24px; margin-bottom: 24px; scroll-margin-top: 60px; }
+  h2 { margin-top: 0; color: #2d3261; }
+  .sub { border-left: 4px solid #6c63ff; padding-left: 16px; margin-top: 24px; scroll-margin-top: 60px; }
+  .image-box { display: none; border: 2px dashed #aaa; border-radius: 8px; padding: 40px 10px; text-align: center; color: #777; }
+  img { max-width: 100%; border-radius: 8px; }
+  footer { text-align: center; padding: 20px; color: #666; }
+</style>
+</head>
+<body>
+
 <header>
-  <h1>Fab Academy Submission</h1>
-  <p>Your name | The Royal Academy</p>
+  <h1>My Projects</h1>
+  <p>Tapasya Giri · The Royal Academy, Paro, Bhutan</p>
 </header>
+
+<nav>
+  <a href="#home">Home</a>
+  <a href="#project1">Project 1</a>
+  <a href="#project2">Project 2</a>
+  <a href="#cyberdeck">Cyberdeck</a>
+</nav>
+
 <main>
-  <h2>About me</h2>
-  <p>Write here: introduce yourself and your interests.</p>
 
-  <h2>About my submission</h2>
-  <p>Write here: describe what you built and why you chose it.</p>
+  <section id="home">
+    <h2>About My Projects</h2>
+    <p>Welcome! This website presents three of my projects. A short abstract of each is given below.</p>
 
-  <h2>My projects</h2>
-  <a class="button" href="project1.html">Project 1</a>
-  <a class="button" href="project2.html">Project 2</a>
-  <a class="button" href="project3/index.html">Project 3</a>
+    <h3><a href="#project1">Project 1: Title</a></h3>
+    <p>Write the abstract of Project 1 here.</p>
 
-  <h2>Previous Fab Lab learning</h2>
-  <p>Write here: skills and work from the Fab Lab.</p>
+    <h3><a href="#project2">Project 2: Title</a></h3>
+    <p>Write the abstract of Project 2 here.</p>
+
+    <h3><a href="#cyberdeck">Project 3: Cyberdeck</a></h3>
+    <p>The Cyberdeck is a portable device built around a Raspberry Pi 4 for reading and listening to music.
+       It combines a 7-inch touchscreen, a mini wireless keyboard, a rechargeable power bank and a cooling fan
+       in a custom protective case. It aims to give students a distraction-free way to read, with music to help
+       them relax while studying.</p>
+  </section>
+
+  <section id="project1">
+    <h2>Project 1: Title</h2>
+    <p>Describe your aim, materials, method and results here.</p>
+  </section>
+
+  <section id="project2">
+    <h2>Project 2: Title</h2>
+    <p>Describe your aim, materials, method and results here.</p>
+  </section>
+
+  <section id="cyberdeck">
+    <h2>Project 3: Cyberdeck</h2>
+    <p>At a school where learning goes beyond the classroom, a distraction-free reading device can help students focus.</p>
+
+    <h3>Components</h3>
+    <ul>
+      <li>Raspberry Pi 4</li>
+      <li>7-inch touchscreen</li>
+      <li>Mini wireless keyboard</li>
+      <li>Rechargeable power bank</li>
+      <li>Cooling fan</li>
+      <li>Custom protective case</li>
+    </ul>
+
+    <div class="sub" id="circuit">
+      <h3>Circuit Simulation</h3>
+      <p>I used Tinkercad to simulate the circuit. Explain here what you connected and what happened when you ran it.</p>
+      <img src="circuit.png" alt="Circuit simulation" onerror="this.hidden=true; this.nextElementSibling.style.display='block';">
+      <div class="image-box">Circuit simulation screenshot</div>
+    </div>
+
+    <div class="sub" id="design">
+      <h3>3-D Design</h3>
+      <p>I designed the case in Fusion 360. Explain here its shape, size and where each part fits.</p>
+      <img src="design.png" alt="3-D design of the Cyberdeck case" onerror="this.hidden=true; this.nextElementSibling.style.display='block';">
+      <div class="image-box">3-D design image</div>
+    </div>
+  </section>
+
 </main>
 
-<!DOCTYPE html>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Project 1</title>
-<link rel="stylesheet" href="style.css">
-<header><h1>Project 1</h1></header>
-<main>
-  <a class="button" href="index.html">Home</a>
-  <p>Write here about your first project.</p>
-</main>
+<footer>© 2026 Tapasya Giri</footer>
 
-<!DOCTYPE html>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Project 2</title>
-<link rel="stylesheet" href="style.css">
-<header><h1>Project 2</h1></header>
-<main>
-  <a class="button" href="index.html">Home</a>
-  <p>Write here about your second project.</p>
-</main>
-
-<!DOCTYPE html>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Project 3</title>
-<link rel="stylesheet" href="../style.css">
-<header><h1>Project 3</h1></header>
-<main>
-  <a class="button" href="../index.html">Home</a>
-  <p>Write here about your third project.</p>
-  <a class="button" href="circuit-simulation.html">Circuit simulation</a>
-  <a class="button" href="3d-design.html">3D design</a>
-</main>
+</body>
+</html>
