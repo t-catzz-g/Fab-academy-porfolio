@@ -219,9 +219,98 @@
 <section>
   <div id="design">
     <h2>3-D Design</h2>
-    <p>I designed the case in Fusion 360. Explain here its shape, size and where each part fits.</p>
-    <img src="design.png" alt="3-D design of the Cyberdeck case" onerror="this.hidden=true; this.nextElementSibling.style.display='block';">
-    <div class="image-box">3-D design image</div>
+
+    <p>For the 3-D design of the cyberdeck case, I used Fusion 360. I made a box with a print-in-place hinge, so it can be 3D printed in one piece and still open and close.</p>
+
+    <p><strong>Link to Fusion 360:</strong> <a href="https://www.autodesk.com/products/fusion-360" target="_blank">https://www.autodesk.com/products/fusion-360</a></p>
+
+    <p><strong>Reference tutorial I followed:</strong> <a href="https://www.youtube.com/watch?v=P-WW6b1J3L8&amp;t=191s" target="_blank">https://www.youtube.com/watch?v=P-WW6b1J3L8&amp;t=191s</a></p>
+
+    <p><strong>STL file of my design:</strong> <a href="https://github.com/t-catzz-g/Fab academy porfolio/blob/main/Box_fab_application.stl?raw=true" download>Download Box_fab_application.stl</a></p>
+
+    <h3>Building the 3-D Design</h3>
+
+    <h4>Step 1: Sketching the hinge profile</h4>
+
+    <img src="https://github.com/t-catzz-g/Fab academy porfolio/blob/main/Images/Images%20of%203-D%20design/1.png?raw=true" alt="3D design step 1">
+    <img src="https://github.com/t-catzz-g/Fab academy porfolio/blob/main/Images/Images%20of%203-D%20design/2.png?raw=true" alt="3D design step 1, image 2">
+    <img src="https://github.com/t-catzz-g/Fab academy porfolio/blob/main/Images/Images%20of%203-D%20design/3.png?raw=true" alt="3D design step 1, image 3">
+    <img src="https://github.com/t-catzz-g/Fab academy porfolio/blob/main/Images/Images%20of%203-D%20design/4.png?raw=true" alt="3D design step 1, image 4">
+    <img src="https://github.com/t-catzz-g/Fab academy porfolio/blob/main/Images/Images%20of%203-D%20design/5.png?raw=true" alt="3D design step 1, image 5">
+
+    <p>I started a new sketch on the XY plane and drew a circle at the origin. Then I drew a line from the circle down to a point below it and constrained it to a 55° angle. I set the circle to a diameter of 16 mm and mirrored the line on the other side. This gave me a circle with a V-shaped tip, which is the profile of the hinge.</p>
+
+    <h4>Step 2: Extruding the hinge</h4>
+
+    <img src="https://github.com/t-catzz-g/Fab academy porfolio/blob/main/Images/Images%20of%203-D%20design/6.png?raw=true" alt="3D design step 2">
+    <img src="https://github.com/t-catzz-g/Fab academy porfolio/blob/main/Images/Images%20of%203-D%20design/7.png?raw=true" alt="3D design step 2, image 2">
+
+    <p>I extruded the sketch to turn the flat profile into the solid body of the first hinge part.</p>
+
+    <h4>Step 3: Making the cone</h4>
+
+    <img src="https://github.com/t-catzz-g/Fab academy porfolio/blob/main/Images/Images%20of%203-D%20design/8.png?raw=true" alt="3D design step 3">
+    <img src="https://github.com/t-catzz-g/Fab academy porfolio/blob/main/Images/Images%20of%203-D%20design/9.png?raw=true" alt="3D design step 3, image 2">
+    <img src="https://github.com/t-catzz-g/Fab academy porfolio/blob/main/Images/Images%20of%203-D%20design/10.png?raw=true" alt="3D design step 3, image 3">
+
+    <p>I extruded the small circle by 5 mm with a taper angle of -35° and the Join operation. The taper makes the circle shrink as it goes up, which forms a cone. This cone is the pin the hinge turns on.</p>
+
+    <h4>Step 4: Making the second hinge part</h4>
+
+    <img src="https://github.com/t-catzz-g/Fab academy porfolio/blob/main/Images/Images%20of%203-D%20design/11.png?raw=true" alt="3D design step 4">
+    <img src="https://github.com/t-catzz-g/Fab academy porfolio/blob/main/Images/Images%20of%203-D%20design/12.png?raw=true" alt="3D design step 4, image 2">
+
+    <p>I selected three profiles of the sketch, set the offset to 20 and extruded them by 20 mm as a New Body. This is the second half of the hinge, which fits around the cone.</p>
+
+    <h4>Step 5: Adding clearance</h4>
+
+    <img src="https://github.com/t-catzz-g/Fab academy porfolio/blob/main/Images/Images%20of%203-D%20design/13.png?raw=true" alt="3D design step 5">
+    <img src="https://github.com/t-catzz-g/Fab academy porfolio/blob/main/Images/Images%20of%203-D%20design/14.png?raw=true" alt="3D design step 5, image 2">
+    <img src="https://github.com/t-catzz-g/Fab academy porfolio/blob/main/Images/Images%20of%203-D%20design/15.png?raw=true" alt="3D design step 5, image 3">
+
+    <p>I used Offset Face from the Modify menu to move the faces of the hinge slightly. This leaves a small gap between the two parts, so they don't fuse together when the box is 3D printed and can still move.</p>
+
+    <h4>Step 6: Sketching the boxes</h4>
+
+    <img src="https://github.com/t-catzz-g/Fab academy porfolio/blob/main/Images/Images%20of%203-D%20design/16.png?raw=true" alt="3D design step 6">
+
+    <p>I made a new sketch and drew two rectangles, one on each side of the hinge. They are the outlines of the lid and the base of the case.</p>
+
+    <h4>Step 7: Extruding the boxes</h4>
+
+    <img src="https://github.com/t-catzz-g/Fab academy porfolio/blob/main/Images/Images%20of%203-D%20design/17.png?raw=true" alt="3D design step 7">
+
+    <p>I extruded both rectangles by 40 mm as New Bodies, which gave me two solid blocks.</p>
+
+    <h4>Step 8: Hollowing out the boxes</h4>
+
+    <img src="https://github.com/t-catzz-g/Fab academy porfolio/blob/main/Images/Images%20of%203-D%20design/18.png?raw=true" alt="3D design step 8">
+    <img src="https://github.com/t-catzz-g/Fab academy porfolio/blob/main/Images/Images%20of%203-D%20design/19.png?raw=true" alt="3D design step 8, image 2">
+
+    <p>I used Shell with a thickness of 2 mm on the inside of each box. This hollows them out so the Raspberry Pi, screen and other parts can fit inside.</p>
+
+    <h4>Step 9: Combining the bodies</h4>
+
+    <img src="https://github.com/t-catzz-g/Fab academy porfolio/blob/main/Images/Images%20of%203-D%20design/20.png?raw=true" alt="3D design step 9">
+    <img src="https://github.com/t-catzz-g/Fab academy porfolio/blob/main/Images/Images%20of%203-D%20design/21.png?raw=true" alt="3D design step 9, image 2">
+    <img src="https://github.com/t-catzz-g/Fab academy porfolio/blob/main/Images/Images%20of%203-D%20design/25.png?raw=true" alt="3D design step 9, image 3">
+    <img src="https://github.com/t-catzz-g/Fab academy porfolio/blob/main/Images/Images%20of%203-D%20design/26.png?raw=true" alt="3D design step 9, image 4">
+
+    <p>I used the Combine tool to cut and join the bodies, so each box is attached to its half of the hinge.</p>
+
+    <h4>Step 10: Mirroring</h4>
+
+    <img src="https://github.com/t-catzz-g/Fab academy porfolio/blob/main/Images/Images%20of%203-D%20design/22.png?raw=true" alt="3D design step 10">
+    <img src="https://github.com/t-catzz-g/Fab academy porfolio/blob/main/Images/Images%20of%203-D%20design/23.png?raw=true" alt="3D design step 10, image 2">
+    <img src="https://github.com/t-catzz-g/Fab academy porfolio/blob/main/Images/Images%20of%203-D%20design/24.png?raw=true" alt="3D design step 10, image 3">
+
+    <p>I used Mirror from the Create menu to copy the hinge bodies to the other side of the box and joined them. This gave the box a hinge on both ends.</p>
+
+    <h4>Step 11: Rounding the edges</h4>
+
+    <img src="https://github.com/t-catzz-g/Fab academy porfolio/blob/main/Images/Images%20of%203-D%20design/27.png?raw=true" alt="Final 3-D design of the Cyberdeck case">
+
+    <p>Lastly I used Fillet to round the sharp edges. This is how the final box looks.</p>
   </div>
 </section>
 
@@ -232,7 +321,11 @@
 
 <p><a href="https://www.youtube.com/watch?v=CZLzelDxyGI&amp;list=PLPkO4DNYk4Z-Jr9Cgx1ra04A7T3qhteCL&amp;index=3" target="_blank">https://www.youtube.com/watch?v=CZLzelDxyGI&amp;list=PLPkO4DNYk4Z-Jr9Cgx1ra04A7T3qhteCL&amp;index=3</a></p>
 
-<p>I also used platforms such as Google's AI Mode to understand the function of ports of some circuit components and what some pins in the Pi Pico are used for.</p>
+<p><a href="https://www.youtube.com/watch?v=P-WW6b1J3L8&amp;t=191s" target="_blank">https://www.youtube.com/watch?v=P-WW6b1J3L8&amp;t=191s</a></p>
+
+<p>I followed the last tutorial to make the print-in-place hinge for the 3-D design, and I changed the sizes to suit the cyberdeck.</p>
+
+<p>I also used platforms such as Google's AI Mode to understand the function of ports of some circuit components and what some pins in the Pi Pico are used for. I also used AI tools to help me understand some of the Fusion 360 tools, such as Offset Face and Combine.</p>
 </section>
 
 </main>
