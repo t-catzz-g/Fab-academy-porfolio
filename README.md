@@ -9,5 +9,4 @@ A website about my projects, by Tapasya Giri, The Royal Academy, Paro, Bhutan.
 
 ## Files
 - `index.html`: the website
-- `circuit.png`: circuit simulation screenshot
-- `design.png`: 3-D design image
+- `images`: all he images used for the documentation are stored here
