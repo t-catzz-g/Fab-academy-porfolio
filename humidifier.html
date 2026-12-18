@@ -94,53 +94,6 @@
   </ol>
 </section>
 
-<section>
-  <h2 id="sketch">Rough Sketch</h2>
-  <svg viewBox="0 0 720 370" xmlns="http://www.w3.org/2000/svg" role="img"
-       aria-label="Block diagram of the automated air humidifier">
-    <defs>
-      <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-        <path d="M0,0 L10,5 L0,10 z" fill="#2d3261"/>
-      </marker>
-    </defs>
-    <g font-family="Segoe UI, Arial, sans-serif" font-size="14" text-anchor="middle" fill="#1f2430">
-      <g stroke="#2d3261" stroke-width="2" fill="#eef0fb">
-        <rect x="20"  y="30"  width="160" height="50" rx="8"/>
-        <rect x="20"  y="130" width="160" height="50" rx="8"/>
-        <rect x="20"  y="230" width="160" height="50" rx="8"/>
-        <rect x="280" y="120" width="160" height="70" rx="8" fill="#d9dcff"/>
-        <rect x="540" y="30"  width="160" height="50" rx="8"/>
-        <rect x="540" y="130" width="160" height="50" rx="8"/>
-        <rect x="540" y="230" width="160" height="60" rx="8"/>
-        <rect x="160" y="310" width="160" height="50" rx="8"/>
-        <rect x="400" y="310" width="160" height="50" rx="8"/>
-      </g>
-      <text x="100" y="60">DHT22 sensor</text>
-      <text x="100" y="160">Rotary knob</text>
-      <text x="100" y="260">Float switch</text>
-      <text x="360" y="150" font-weight="bold">Arduino Nano</text>
-      <text x="360" y="172" font-size="12">(controller)</text>
-      <text x="620" y="60">OLED display</text>
-      <text x="620" y="160">Relay module</text>
-      <text x="620" y="256">Mist maker</text>
-      <text x="620" y="276">+ cooling fan</text>
-      <text x="240" y="340">24 V adapter</text>
-      <text x="480" y="340">Buck converter</text>
-    </g>
-    <g stroke="#2d3261" stroke-width="2" fill="none" marker-end="url(#arrow)">
-      <line x1="180" y1="55"  x2="280" y2="135"/>
-      <line x1="180" y1="155" x2="280" y2="155"/>
-      <line x1="180" y1="255" x2="280" y2="175"/>
-      <line x1="440" y1="135" x2="540" y2="55"/>
-      <line x1="440" y1="155" x2="540" y2="155"/>
-      <line x1="620" y1="180" x2="620" y2="230"/>
-      <line x1="320" y1="335" x2="400" y2="335" marker-end="none"/>
-      <line x1="480" y1="310" x2="400" y2="190"/>
-    </g>
-    <text x="360" y="22" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#555">Arrows show the direction of signals and power</text>
-  </svg>
-</section>
-
 </main>
 
 <footer>© 2026 Tapasya Giri</footer>
