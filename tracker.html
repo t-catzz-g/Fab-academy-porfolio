@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Automatic solar tracker project by Tapasya Giri.">
+<title>Automatic Solar Tracker | Tapasya Giri</title>
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; line-height: 1.6; color: #1f2430; background: #f4f5fb; }
+  header { background: #1b1f3b; color: #fff; text-align: center; padding: 48px 20px; }
+  header h1 { margin: 0 0 8px; }
+  nav { position: sticky; top: 0; background: #2d3261; display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; padding: 12px; }
+  nav a { color: #fff; text-decoration: none; }
+  nav a:hover { text-decoration: underline; }
+  main { max-width: 860px; margin: auto; padding: 20px; }
+  section { background: #fff; border-radius: 10px; padding: 24px; margin-bottom: 24px; scroll-margin-top: 60px; }
+  h2 { margin-top: 0; color: #2d3261; }
+  h2, h3, div[id] { scroll-margin-top: 60px; }
+  img { display: block; margin: 12px 0; max-width: 100%; border-radius: 8px; }
+  svg { display: block; width: 100%; height: auto; margin: 12px 0; }
+  footer { text-align: center; padding: 20px; color: #666; }
+  a { overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Automatic Solar Tracker</h1>
+  <p>Tapasya Giri · The Royal Academy, Paro, Bhutan</p>
+</header>
+
+<nav>
+  <a href="index.html">← Back to Home</a>
+  <a href="#abstract">Abstract</a>
+  <a href="#idea">Project Idea</a>
+  <a href="#components">Components</a>
+  <a href="#how">How It Works</a>
+  <a href="#sketch">Sketch</a>
+</nav>
+
+<main>
+
+<section>
+  <h2 id="abstract">Abstract</h2>
+  <p>
+    This project is an automatic solar tracker. It uses light sensors to detect the direction of sunlight
+    and adjusts the position of a solar panel to receive more direct sunlight. It moves throughout the day
+    without needing to be adjusted by hand.
+  </p>
+</section>
+
+<section>
+  <h2 id="idea">Project Idea</h2>
+  <p>
+    Solar panels work best when sunlight falls directly on them. However, the Sun's position changes
+    throughout the day, so a fixed solar panel cannot always receive direct sunlight.
+  </p>
+  <p>
+    My idea is to create a solar panel that follows the direction of sunlight automatically. Four light
+    sensors detect which direction has the strongest light, and two motors adjust the panel's position.
+    This allows the panel to follow the Sun both horizontally and vertically.
+  </p>
+</section>
+
+<section>
+  <h2 id="components">Components</h2>
+  <ul>
+    <li>Raspberry Pi Pico</li>
+    <li>4 LDR light sensors</li>
+    <li>4 × 10 kΩ resistors</li>
+    <li>2 servo motors</li>
+    <li>Mini solar panel</li>
+    <li>External power supply</li>
+    <li>Breadboard</li>
+    <li>Jumper wires</li>
+    <li>Mounting frame for the solar panel</li>
+  </ul>
+</section>
+
+<section>
+  <h2 id="how">How It Works</h2>
+  <ol>
+    <li>The four LDR sensors detect the intensity of light from different directions.</li>
+    <li>The Raspberry Pi Pico reads and compares the light levels from the sensors.</li>
+    <li>If one side receives more light, the Pico sends a signal to the servo motors.</li>
+    <li>One servo motor adjusts the panel horizontally, while the other adjusts it vertically.</li>
+    <li>The panel moves towards the direction with stronger sunlight until the light levels are balanced.</li>
+    <li>The sensors continuously check the light levels, allowing the panel to adjust as the Sun moves throughout the day.</li>
+  </ol>
+</section>
+
+<section>
+  <h2 id="sketch">Rough Sketch</h2>
+
+  <p>Block diagram of the automatic solar tracker. Arrows show the direction of signals and power.</p>
+
+  <svg viewBox="0 0 720 440" xmlns="http://www.w3.org/2000/svg"
+       role="img" aria-label="Block diagram of the automatic solar tracker">
+
+    <defs>
+      <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5"
+              markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" fill="#2d3261"/>
+      </marker>
+    </defs>
+
+    <g font-family="Segoe UI, Arial, sans-serif"
+       font-size="13" text-anchor="middle" fill="#1f2430">
+
+      <g stroke="#2d3261" stroke-width="2" fill="#eef0fb">
+        <rect x="15" y="65" width="165" height="75" rx="8"/>
+        <rect x="15" y="190" width="165" height="65" rx="8"/>
+
+        <rect x="270" y="130" width="180" height="100"
+              rx="10" fill="#d9dcff"/>
+
+        <rect x="510" y="35" width="195" height="65" rx="8"/>
+        <rect x="510" y="130" width="195" height="65" rx="8"/>
+        <rect x="510" y="225" width="195" height="65" rx="8"/>
+
+        <rect x="15" y="330" width="165" height="65" rx="8"/>
+        <rect x="270" y="330" width="180" height="65" rx="8"/>
+      </g>
+
+      <text x="97" y="90" font-weight="bold">4 × LDR sensors</text>
+      <text x="97" y="110">+ 10 kΩ resistors</text>
+      <text x="97" y="129" font-size="11">Light detection</text>
+
+      <text x="97" y="217" font-weight="bold">Light intensity</text>
+      <text x="97" y="237">measurements</text>
+
+      <text x="360" y="172" font-weight="bold" font-size="16">
+        Raspberry Pi Pico
+      </text>
+      <text x="360" y="195">(Controller)</text>
+      <text x="360" y="215" font-size="11">Processes sensor readings</text>
+
+      <text x="607" y="60" font-weight="bold">Servo motor 1</text>
+      <text x="607" y="80">Horizontal movement</text>
+
+      <text x="607" y="155" font-weight="bold">Servo motor 2</text>
+      <text x="607" y="175">Vertical movement</text>
+
+      <text x="607" y="251" font-weight="bold">Solar panel</text>
+      <text x="607" y="272">Receives sunlight</text>
+
+      <text x="97" y="357" font-weight="bold">External power</text>
+      <text x="97" y="377">supply (5V)</text>
+
+      <text x="360" y="357" font-weight="bold">Common ground</text>
+      <text x="360" y="377">Shared connection</text>
+    </g>
+
+    <g stroke="#2d3261" stroke-width="2"
+       fill="none" marker-end="url(#arrow)">
+
+      <path d="M180 100 L270 155"/>
+
+      <path d="M180 220 L235 220 L270 205"/>
+
+      <path d="M450 155 L510 67"/>
+      <path d="M450 195 L510 162"/>
+
+      <path d="M607 100 L607 225"/>
+      <path d="M630 195 L630 225"/>
+
+      <path d="M180 362 L230 362 L230 230 L300 230"/>
+      <path d="M450 362 L480 362 L480 195 L450 195"/>
+    </g>
+
+    <text x="360" y="25" text-anchor="middle"
+          font-family="Segoe UI, Arial, sans-serif"
+          font-size="12" fill="#555">
+      Arrows show the direction of signals and power
+    </text>
+
+  </svg>
+</section>
+
+</main>
+
+<footer>© 2026 Tapasya Giri</footer>
+
+</body>
+</html>
