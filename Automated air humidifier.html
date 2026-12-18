@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Automated air humidifier project by Tapasya Giri.">
+<title>Automated Air Humidifier | Tapasya Giri</title>
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; line-height: 1.6; color: #1f2430; background: #f4f5fb; }
+  header { background: #1b1f3b; color: #fff; text-align: center; padding: 48px 20px; }
+  header h1 { margin: 0 0 8px; }
+  nav { position: sticky; top: 0; background: #2d3261; display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; padding: 12px; }
+  nav a { color: #fff; text-decoration: none; }
+  nav a:hover { text-decoration: underline; }
+  main { max-width: 860px; margin: auto; padding: 20px; }
+  section { background: #fff; border-radius: 10px; padding: 24px; margin-bottom: 24px; scroll-margin-top: 60px; }
+  h2 { margin-top: 0; color: #2d3261; }
+  h2, h3, div[id] { scroll-margin-top: 60px; }
+  img { display: block; margin: 12px 0; max-width: 100%; border-radius: 8px; }
+  svg { display: block; width: 100%; height: auto; margin: 12px 0; }
+  footer { text-align: center; padding: 20px; color: #666; }
+  a { overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Automated Air Humidifier</h1>
+  <p>Tapasya Giri · The Royal Academy, Paro, Bhutan</p>
+</header>
+
+<nav>
+  <a href="index.html">← Back to Home</a>
+  <a href="#abstract">Abstract</a>
+  <a href="#idea">Project Idea</a>
+  <a href="#components">Components</a>
+  <a href="#how">How It Works</a>
+  <a href="#sketch">Sketch</a>
+</nav>
+
+<main>
+
+<section>
+  <h2 id="abstract">Abstract</h2>
+  <p>
+    This project is an automated air humidifier. It uses a sensor to check how humid the room is and keeps
+    it at the level I set. It turns on when the air is too dry and turns off when the target is reached.
+  </p>
+</section>
+
+<section>
+  <h2 id="idea">Project Idea</h2>
+  <p>
+    Dry air can make a room uncomfortable, especially when I am studying or sleeping. A normal humidifier
+    has to be turned on and off by hand, so it can stay on for too long or stay off when the air is dry.
+  </p>
+  <p>
+    My idea is a humidifier that controls itself. A sensor checks the air, and the humidifier only works
+    when it is needed. I set the humidity I want with a knob, and the device keeps the room close to it. It
+    also checks the water level, so the mist maker never runs without water.
+  </p>
+</section>
+
+<section>
+  <h2 id="components">Components</h2>
+  <ul>
+    <li>Arduino Nano</li>
+    <li>DHT22 humidity sensor</li>
+    <li>Ultrasonic mist maker module</li>
+    <li>Relay module</li>
+    <li>24 V power adapter</li>
+    <li>Mini buck converter</li>
+    <li>Small cooling fan</li>
+    <li>Water tank</li>
+    <li>Float switch for water level</li>
+    <li>0.96-inch OLED display</li>
+    <li>Rotary knob for setting humidity</li>
+    <li>Custom waterproof case</li>
+  </ul>
+</section>
+
+<section>
+  <h2 id="how">How It Works</h2>
+  <ol>
+    <li>The DHT22 sensor measures the humidity of the room.</li>
+    <li>The Arduino compares it with the humidity I set on the knob.</li>
+    <li>If the air is too dry, the relay turns on the mist maker and the fan.</li>
+    <li>When the target is reached, the relay turns them off.</li>
+    <li>If the water tank is empty, the float switch tells the Arduino. The mist maker stays off and the screen shows a warning.</li>
+    <li>The screen shows the current humidity, the target and the status.</li>
+    <li>The 24 V adapter powers the mist maker. The buck converter lowers the voltage for the Arduino and the fan.</li>
+  </ol>
+</section>
+
+<section>
+  <h2 id="sketch">Rough Sketch</h2>
+  <svg viewBox="0 0 720 370" xmlns="http://www.w3.org/2000/svg" role="img"
+       aria-label="Block diagram of the automated air humidifier">
+    <defs>
+      <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#2d3261"/>
+      </marker>
+    </defs>
+    <g font-family="Segoe UI, Arial, sans-serif" font-size="14" text-anchor="middle" fill="#1f2430">
+      <g stroke="#2d3261" stroke-width="2" fill="#eef0fb">
+        <rect x="20"  y="30"  width="160" height="50" rx="8"/>
+        <rect x="20"  y="130" width="160" height="50" rx="8"/>
+        <rect x="20"  y="230" width="160" height="50" rx="8"/>
+        <rect x="280" y="120" width="160" height="70" rx="8" fill="#d9dcff"/>
+        <rect x="540" y="30"  width="160" height="50" rx="8"/>
+        <rect x="540" y="130" width="160" height="50" rx="8"/>
+        <rect x="540" y="230" width="160" height="60" rx="8"/>
+        <rect x="160" y="310" width="160" height="50" rx="8"/>
+        <rect x="400" y="310" width="160" height="50" rx="8"/>
+      </g>
+      <text x="100" y="60">DHT22 sensor</text>
+      <text x="100" y="160">Rotary knob</text>
+      <text x="100" y="260">Float switch</text>
+      <text x="360" y="150" font-weight="bold">Arduino Nano</text>
+      <text x="360" y="172" font-size="12">(controller)</text>
+      <text x="620" y="60">OLED display</text>
+      <text x="620" y="160">Relay module</text>
+      <text x="620" y="256">Mist maker</text>
+      <text x="620" y="276">+ cooling fan</text>
+      <text x="240" y="340">24 V adapter</text>
+      <text x="480" y="340">Buck converter</text>
+    </g>
+    <g stroke="#2d3261" stroke-width="2" fill="none" marker-end="url(#arrow)">
+      <line x1="180" y1="55"  x2="280" y2="135"/>
+      <line x1="180" y1="155" x2="280" y2="155"/>
+      <line x1="180" y1="255" x2="280" y2="175"/>
+      <line x1="440" y1="135" x2="540" y2="55"/>
+      <line x1="440" y1="155" x2="540" y2="155"/>
+      <line x1="620" y1="180" x2="620" y2="230"/>
+      <line x1="320" y1="335" x2="400" y2="335" marker-end="none"/>
+      <line x1="480" y1="310" x2="400" y2="190"/>
+    </g>
+    <text x="360" y="22" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#555">Arrows show the direction of signals and power</text>
+  </svg>
+</section>
+
+</main>
+
+<footer>© 2026 Tapasya Giri</footer>
+
+</body>
+</html>
