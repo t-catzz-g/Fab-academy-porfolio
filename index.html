@@ -105,13 +105,136 @@
       <div class="image-box">Circuit simulation screenshot</div
     </div>
 
-    <div class="sub" id="design">
-      <h3>3-D Design</h3>
-      <p>I designed the case in Fusion 360. Explain here its shape, size and where each part fits.</p>
-      <img src="design.png" alt="3-D design of the Cyberdeck case" onerror="this.hidden=true; this.nextElementSibling.style.display='block';">
-      <div class="image-box">3-D design image</div>
-    </div>
-  </section>
+
+<div class="sub" id="design">
+  <h3>3-D Design</h3>
+
+  <p>I designed the case in Fusion 360. The 3-D model below shows the design of the Cyberdeck case. It was my first time using a software like fusion so the results might not be as good as expected but I still gave my best.</p>
+
+  <div id="stl-viewer"
+       style="width:100%; height:450px; background:#f4f5fb;
+              border-radius:8px; overflow:hidden; position:relative;">
+    <p id="stl-loading" style="text-align:center; padding:30px;">
+      Loading 3-D model...
+    </p>
+  </div>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { STLLoader } from 'three/addons/loaders/STLLoader.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const container = document.getElementById('stl-viewer');
+const loading = document.getElementById('stl-loading');
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xf4f5fb);
+
+const camera = new THREE.PerspectiveCamera(
+  45,
+  container.clientWidth / container.clientHeight,
+  0.1,
+  10000
+);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(container.clientWidth, container.clientHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+container.appendChild(renderer.domElement);
+
+scene.add(new THREE.AmbientLight(0xffffff, 1.5));
+
+const light = new THREE.DirectionalLight(0xffffff, 2);
+light.position.set(5, 10, 7);
+scene.add(light);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.05;
+
+const loader = new STLLoader();
+
+loader.load(
+  'https://t-catzz-g.github.io/Fab-academy-porfolio/Images/fab%20box.stl',
+
+  function (geometry) {
+    geometry.computeVertexNormals();
+    geometry.computeBoundingBox();
+
+    const material = new THREE.MeshStandardMaterial({
+      color: 0x626b9b,
+      metalness: 0.2,
+      roughness: 0.5
+    });
+
+    const model = new THREE.Mesh(geometry, material);
+
+    const box = new THREE.Box3().setFromObject(model);
+    const center = box.getCenter(new THREE.Vector3());
+    const size = box.getSize(new THREE.Vector3());
+
+    model.position.sub(center);
+    scene.add(model);
+
+    const maxDim = Math.max(size.x, size.y, size.z);
+
+    camera.position.set(
+      maxDim * 1.8,
+      maxDim * 1.5,
+      maxDim * 2
+    );
+
+    camera.near = maxDim / 1000;
+    camera.far = maxDim * 100;
+    camera.updateProjectionMatrix();
+
+    controls.target.set(0, 0, 0);
+    controls.minDistance = maxDim * 0.5;
+    controls.maxDistance = maxDim * 10;
+    controls.update();
+
+    loading.remove();
+  },
+
+  function (progress) {
+    if (progress.total > 0) {
+      loading.textContent =
+        'Loading 3-D model... ' +
+        Math.round(progress.loaded / progress.total * 100) + '%';
+    }
+  },
+
+  function (error) {
+    console.error('Error loading STL:', error);
+    loading.textContent =
+      'Unable to load the 3-D model. Please try again later.';
+  }
+);
+
+function animate() {
+  requestAnimationFrame(animate);
+  controls.update();
+  renderer.render(scene, camera);
+}
+
+animate();
+
+window.addEventListener('resize', () => {
+  camera.aspect = container.clientWidth / container.clientHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(container.clientWidth, container.clientHeight);
+});
+</script>
 
 </main>
 
